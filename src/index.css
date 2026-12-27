@@ -1,0 +1,1744 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   AXIOM CS STUDIO: "CODE COMES TO LIFE" (COMIC-RPG × VS CODE IDE)
+   Inspired by Halftone Cel-Shaded Storybook RPG + VS Code Workbench
+   Craft-Floor Verified: 5 Modes (system, light, dark, hc-light, hc-dark)
+   WCAG 2.2 AA (>= 4.5:1) & High-Contrast AAA (>= 7:1) Polarities
+   ========================================================================== */
+
+@theme {
+  --font-display: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* 1. "Code Comes to Life — Parchment" VS Code Chrome & Storybook Surfaces */
+  --comic-ink: #241A38;                          /* Signature thick plum-ink comic outline */
+  --vscode-titlebar: #EFE2C8;                    /* Warm sunlit parchment title bar */
+  --vscode-activitybar: #E5D4B3;                 /* Storybook linen activity rail */
+  --vscode-sidebar: #F5EBDA;                     /* Explorer parchment sidebar */
+  --vscode-tabbar: #EFE3CC;                      /* Editor tab strip */
+  --vscode-statusbar: #2A1F42;                   /* Deep royal-plum comic ribbon status bar */
+  --vscode-statusbar-ink: #FAF2E1;               /* Warm cream ink (~13.2:1 AAA) */
+
+  --surface-canvas: #FAF2E2;                     /* Warm sunlit storybook parchment canvas */
+  --surface-s1: #FFFBF2;                         /* Crisp elevated vellum panel */
+  --surface-s2: #F2E5CC;                         /* Nested sandstone well */
+  --surface-s3: #E7D6B8;                         /* Hover row */
+  --surface-s4: #D8C4A0;                         /* Slider tracks */
+
+  --surface-card: var(--surface-s1);
+  --surface-well: var(--surface-s2);
+
+  /* Halftone Comic Sunset Accents */
+  --lab-grid-dot: oklch(26% 0.065 294 / 0.10);
+  --lab-glow-a: oklch(72% 0.155 56 / 0.24);
+  --lab-glow-b: oklch(66% 0.175 24 / 0.15);
+
+  /* 2. Typography Ink (Deep Plum Comic Ink — Verified >= 6.5:1 / AAA) */
+  --ink-primary: #1F172E;                        /* Deep plum ink (~15.6:1 AAA) */
+  --ink-secondary: #3A2D50;                      /* Rich storybook slate (~10.5:1 AAA) */
+  --ink-muted: #58486E;                          /* Warm muted plum (~6.8:1 AA+) */
+  --ink-disabled: #8A7C9E;
+  --accent-on-solid: #FFFFFF;                    /* Pure #FFFFFF on #2768CC (~5.5:1 AA+) */
+  --ink-on-accent: var(--accent-on-solid);
+  --ink-on-warning: #241806;
+  --ink-on-danger: #FFFFFF;
+  --ink-on-success: #FFFFFF;
+  --ink-on-viz-light: #1F172E;
+  --ink-on-viz-dark: #FFFBF2;
+
+  /* 3. Borders & Focus (Crisp Comic Ink Framing) */
+  --border-subtle: #C9B79B;                      /* Warm parchment divider */
+  --border-hairline: var(--border-subtle);
+  --border-interactive: #3D2E57;                 /* Crisp plum-ink interactive frame */
+  --border-strong: var(--comic-ink);
+  --border-specular: oklch(100% 0 0 / 0.85);
+  --focus-ring: #2768CC;
+
+  /* 4. Brand Accent — Sky Knight Cobalt (#2768CC, crisp white ink ~5.5:1 AA+) */
+  --accent-solid: #2768CC;
+  --accent-hover: #1F59B3;
+  --accent-active: #184996;
+  --accent-lip: #1A3B7A;
+  --accent-text: #1B4FA3;                        /* ~7.8:1 AAA on parchment */
+  --accent-tint: oklch(54% 0.165 256 / 0.12);
+  --accent-border: #2768CC;
+
+  /* 5. Vibrant Comic-RPG Semantic Accents (Image 1 Hero Palette) */
+  --color-success: #187544;                      /* Meadow Emerald (#FFFFFF ink = 5.65:1 AA+) */
+  --color-xp: #E5A01D;                           /* Storybook Ribbon Gold */
+  --color-danger: #C4242E;                       /* Crimson Mage Scarlet (#FFFFFF ink = 5.9:1 AA+) */
+  --color-pivot: #723EC4;                        /* Arcane Plum-Violet */
+  --color-sky: #1E7AB8;                          /* Cobalt Sky */
+
+  --status-success-text: #14633B;                /* ~7.4:1 AAA */
+  --status-success-fill: var(--color-success);
+  --status-success-tint: oklch(54% 0.14 156 / 0.14);
+
+  --status-warning-text: #8A5205;                /* ~6.4:1 AA+ */
+  --status-warning-fill: var(--color-xp);
+  --status-warning-tint: oklch(76% 0.16 74 / 0.18);
+
+  --status-danger-text: #A82028;                 /* ~6.8:1 AA+ */
+  --status-danger-fill: var(--color-danger);
+  --status-danger-tint: oklch(56% 0.20 22 / 0.14);
+
+  --status-info-text: #185A8C;                   /* ~7.1:1 AAA */
+  --status-info-tint: oklch(55% 0.14 238 / 0.13);
+
+  /* 6. Visualizer Staggered-Lightness CVD Ramp */
+  --viz-default: #E6DAC4;
+  --viz-default-ink: #1F172E;
+  --viz-comparing: #F2B33D;
+  --viz-comparing-ink: #241806;
+  --viz-swapping: #CF343A;
+  --viz-swapping-ink: #FFFFFF;
+  --viz-pivot: #723EC4;
+  --viz-pivot-ink: #FFFFFF;
+  --viz-sorted: #208854;
+  --viz-sorted-ink: #FFFFFF;
+  --viz-active: var(--accent-solid);
+  --viz-active-ink: #FFFFFF;
+
+  /* 7. Vibrant Print-Ink Syntax Highlighting (WCAG AA+/AAA on Vellum) */
+  --syn-bg: #FFF9EC;
+  --syn-gutter-bg: #F3E7CF;
+  --syn-active-line: oklch(54% 0.165 256 / 0.11);
+  --syn-selection: oklch(54% 0.165 256 / 0.24);
+  --syn-keyword: #6E2EC4;                        /* Royal Plum (~7.2:1 AAA) */
+  --syn-string: #187544;                         /* Forest Meadow (~5.8:1 AA+) */
+  --syn-number: #A65608;                         /* Warm Ochre Gold (~5.5:1 AA+) */
+  --syn-type: #0F6E6E;                           /* Deep Teal (~5.9:1 AA+) */
+  --syn-func: #1D5EB8;                           /* Knight Cobalt (~6.3:1 AA+) */
+  --syn-comment: #635379;                        /* Warm Plum Italic (~6.2:1 AA+) */
+  --syn-operator: #C22532;                       /* Crimson Blade (~6.1:1 AA+) */
+
+  /* 8. Hard Cel-Shaded Comic Shadows (Image 1 Signature Depth!) */
+  --shadow-card:
+    0 3px 0 0 var(--comic-ink);
+  --shadow-elevated:
+    0 4px 0 0 var(--comic-ink),
+    0 12px 24px -10px oklch(22% 0.05 294 / 0.18);
+  --shadow-popover:
+    0 4px 0 0 var(--comic-ink),
+    0 18px 34px -10px oklch(20% 0.05 294 / 0.24);
+  --backdrop-scrim: oklch(18% 0.04 294 / 0.52);
+  --spotlight-tint: oklch(76% 0.14 70 / 0.12);
+  --glass-bg: oklch(98.5% 0.015 84 / 0.94);
+  --glass-border: var(--comic-ink);
+
+  /* 9. Default Track Tokens (overridden by [data-track]) */
+  --track-accent: var(--accent-solid);
+  --track-text: var(--accent-text);
+  --track-ink: var(--accent-on-solid);
+  --track-tint: oklch(from var(--track-accent) l c h / 0.12);
+  --track-border: oklch(from var(--track-accent) calc(l - 0.08) c h / 0.42);
+  --track-lip: oklch(from var(--track-accent) calc(l - 0.17) c h);
+
+  /* 10. Unified Coding Typography (JetBrains Mono Everywhere — Tight, Crisp IDE Scale) */
+  --font-display: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.78rem;
+  --text-sm: 0.875rem;
+  --text-base: 0.95rem;
+  --text-code: 0.875rem;
+
+  --text-h4: clamp(1.05rem, 1rem + 0.25vw, 1.2rem);
+  --text-h3: clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem);
+  --text-h2: clamp(1.5rem, 1.28rem + 0.9vw, 2.05rem);
+  --text-h1: clamp(1.9rem, 1.5rem + 1.5vw, 2.6rem);
+  --text-display: clamp(2.25rem, 1.75rem + 2.2vw, 3.4rem);
+
+  /* 11. Sharp VS Code Concentric IDE Radii */
+  --radius-outer: 10px;
+  --radius-card: 8px;
+  --radius-mid: 8px;
+  --radius-inner: 6px;
+  --radius-control: 6px;
+  --radius-chip: 4px;
+  --radius-pill: 9999px;
+
+  /* 12. Spacing & Motion Tokens */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --dur-press: 90ms;
+  --dur-micro: 150ms;
+  --dur-panel: 240ms;
+  --dur-exit: 170ms;
+  --dur-celebrate: 750ms;
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.22, 1.28, 0.36, 1);
+  --ease-panel: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  --mobile-nav-height: 60px;
+}
+
+/* ==========================================================================
+   DARK MODE — "Code Comes to Life — Dusk" (Image 1 Twilight Plum-Indigo IDE)
+   ========================================================================== */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --comic-ink: #0C0818;                          /* Deep twilight plum comic ink outline */
+  --vscode-titlebar: #161126;                    /* Twilight plum title bar */
+  --vscode-activitybar: #120E20;                 /* Deep indigo activity rail */
+  --vscode-sidebar: #1B152F;                     /* Explorer sidebar */
+  --vscode-tabbar: #171229;                      /* Editor tab strip */
+  --vscode-statusbar: #2B1F48;                   /* Unified royal-plum comic ribbon status bar */
+  --vscode-statusbar-ink: #FAF2E1;               /* Warm cream ink (~12.8:1 AAA) */
+
+  --surface-canvas: #19132B;                     /* Image 1 dusk plum-indigo hill backdrop */
+  --surface-s1: #251E3D;                         /* Elevated twilight comic card (clear lift!) */
+  --surface-s2: #312750;                         /* Nested panel surface */
+  --surface-s3: #3C3061;                         /* Hover row */
+  --surface-s4: #4A3D73;                         /* Slider tracks */
+
+  --surface-card: var(--surface-s1);
+  --surface-well: #1D1732;
+
+  --lab-grid-dot: oklch(82% 0.060 72 / 0.09);
+  --lab-glow-a: oklch(78% 0.145 52 / 0.11);
+  --lab-glow-b: oklch(68% 0.180 22 / 0.08);
+
+  --ink-primary: #FAF2E1;                        /* Warm storybook parchment cream (~13.8:1 AAA) */
+  --ink-secondary: #DED2EC;                      /* Soft lavender cream (~10.8:1 AAA) */
+  --ink-muted: #B6A7CF;                          /* Warm dusk lavender (~6.9:1 AA+) */
+  --ink-disabled: #7A6C96;
+  --accent-on-solid: #140E24;                    /* Deep plum ink on #60AEFA (~8.6:1 AAA) */
+  --ink-on-accent: var(--accent-on-solid);
+  --ink-on-warning: #1E1305;
+  --ink-on-danger: #14080B;                      /* Deep plum ink on #F2646B (~6.57:1 AA+) */
+  --ink-on-success: #0E2118;                     /* Deep forest ink on #58D68D (~9.14:1 AAA) */
+
+  --border-subtle: #3D325E;                      /* Crisp twilight divider */
+  --border-interactive: #5E4E8A;
+  --border-strong: var(--comic-ink);
+  --border-specular: oklch(95% 0.03 80 / 0.12);
+  --focus-ring: #F4C44E;                         /* Storybook Gold focus ring */
+
+  --accent-solid: #60AEFA;                       /* Luminous Sky Knight Cobalt */
+  --accent-hover: #7DC0FF;
+  --accent-active: #4B97E3;
+  --accent-lip: #161026;
+  --accent-text: #83C4FF;                        /* ~9.1:1 AAA on #251E3D */
+  --accent-tint: oklch(74% 0.145 252 / 0.16);
+  --accent-border: #60AEFA;
+
+  --color-success: #58D68D;                      /* Storybook Meadow Mint */
+  --color-xp: #F6C445;                           /* Image 1 Title Ribbon Gold */
+  --color-danger: #F2646B;                       /* Crimson Mage Scarlet */
+  --color-pivot: #C58AF9;                        /* Arcane Lavender */
+  --color-sky: #65D4F8;                          /* Crystal Sky */
+
+  --status-success-text: #7BE3A6;
+  --status-success-fill: var(--color-success);
+  --status-success-tint: oklch(78% 0.14 156 / 0.16);
+
+  --status-warning-text: #F9D268;
+  --status-warning-fill: var(--color-xp);
+  --status-warning-tint: oklch(82% 0.16 80 / 0.18);
+
+  --status-danger-text: #FF8C92;
+  --status-danger-fill: #F2646B;
+  --status-danger-tint: oklch(68% 0.18 22 / 0.18);
+
+  --status-info-text: #8ADDFB;
+  --status-info-tint: oklch(78% 0.13 226 / 0.16);
+
+  --viz-default: #392E5C;
+  --viz-default-ink: #FAF2E1;
+  --viz-comparing: var(--color-xp);
+  --viz-comparing-ink: #1E1305;
+  --viz-swapping: var(--color-danger);
+  --viz-swapping-ink: #1B0D14;
+  --viz-pivot: var(--color-pivot);
+  --viz-pivot-ink: #180E29;
+  --viz-sorted: var(--color-success);
+  --viz-sorted-ink: #0E2118;
+  --viz-active: var(--accent-solid);
+  --viz-active-ink: var(--accent-on-solid);
+
+  --syn-bg: #1B152F;
+  --syn-gutter-bg: #221B3A;
+  --syn-active-line: oklch(74% 0.145 252 / 0.14);
+  --syn-selection: oklch(74% 0.145 252 / 0.28);
+  --syn-keyword: #DF95FF;                        /* Arcane Orchid */
+  --syn-string: #64DF98;                         /* Meadow Mint */
+  --syn-number: #F8C952;                         /* Ribbon Gold */
+  --syn-type: #64E2D5;                           /* Crystal Aqua */
+  --syn-func: #75C0FF;                           /* Knight Sky */
+  --syn-comment: #B1A1CC;                        /* Dusk Lavender Italic */
+  --syn-operator: #FF7B82;                       /* Crimson Blade */
+
+  --shadow-card:
+    inset 0 1px 0 oklch(92% 0.04 290 / 0.16),
+    0 3px 0 0 var(--comic-ink);
+  --shadow-elevated:
+    inset 0 1px 0 oklch(92% 0.04 290 / 0.18),
+    0 4px 0 0 var(--comic-ink),
+    0 14px 28px -12px oklch(5% 0.02 294 / 0.78);
+  --shadow-popover:
+    inset 0 1px 0 oklch(92% 0.04 290 / 0.18),
+    0 4px 0 0 var(--comic-ink),
+    0 20px 42px -12px oklch(5% 0.02 294 / 0.85);
+  --backdrop-scrim: oklch(8% 0.025 294 / 0.76);
+  --spotlight-tint: oklch(82% 0.14 78 / 0.11);
+  --glass-bg: oklch(21% 0.045 292 / 0.94);
+  --glass-border: var(--comic-ink);
+}
+
+/* ==========================================================================
+   HIGH-CONTRAST DARK & LIGHT MODES (WCAG AAA >= 7:1, Zero Texture Clutter)
+   ========================================================================== */
+:root[data-theme="hc-dark"] {
+  color-scheme: dark;
+  --vscode-titlebar: oklch(6.0% 0 0);
+  --vscode-activitybar: oklch(6.0% 0 0);
+  --vscode-sidebar: oklch(9.0% 0 0);
+  --vscode-tabbar: oklch(8.0% 0 0);
+  --vscode-statusbar: oklch(14.0% 0 0);
+  --vscode-statusbar-ink: oklch(100% 0 0);
+  --surface-canvas: oklch(8.0% 0 0);
+  --surface-s1: oklch(12.0% 0 0);
+  --surface-s2: oklch(16.0% 0 0);
+  --surface-s3: oklch(21.0% 0 0);
+  --surface-s4: oklch(26.0% 0 0);
+  --surface-card: var(--surface-s1);
+  --surface-well: var(--surface-canvas);
+  --lab-grid-dot: transparent;
+  --lab-glow-a: transparent;
+  --lab-glow-b: transparent;
+  --ink-primary: oklch(100% 0 0);
+  --ink-secondary: oklch(94% 0 0);
+  --ink-muted: oklch(87% 0 0);
+  --accent-on-solid: oklch(10% 0 0);
+  --ink-on-accent: oklch(10% 0 0);
+  --ink-on-warning: oklch(10% 0 0);
+  --ink-on-danger: oklch(10% 0 0);
+  --ink-on-success: oklch(10% 0 0);
+  --border-subtle: oklch(64% 0 0);
+  --border-interactive: oklch(88% 0 0);
+  --focus-ring: oklch(92% 0.15 92);
+  --accent-solid: oklch(80% 0.145 258);
+  --accent-hover: oklch(85% 0.135 258);
+  --accent-lip: oklch(60% 0.14 258);
+  --accent-text: oklch(86% 0.13 258);
+  --accent-tint: oklch(80% 0.145 258 / 0.22);
+  --accent-border: oklch(86% 0.13 258);
+  --color-success: oklch(82% 0.150 162);
+  --color-xp: oklch(88% 0.165 82);
+  --color-danger: oklch(78% 0.175 28);
+  --color-pivot: oklch(81% 0.16 284);
+  --color-sky: oklch(84% 0.13 242);
+  --status-success-text: oklch(88% 0.135 162);
+  --status-warning-text: oklch(92% 0.145 82);
+  --status-danger-text: oklch(88% 0.135 28);
+  --status-danger-fill: oklch(78% 0.175 28);
+  --status-info-text: oklch(90% 0.115 240);
+  --syn-bg: oklch(9% 0 0);
+  --syn-gutter-bg: oklch(13.5% 0 0);
+  --syn-keyword: oklch(84% 0.165 298);
+  --syn-string: oklch(86% 0.145 158);
+  --syn-number: oklch(90% 0.155 82);
+  --syn-type: oklch(88% 0.135 186);
+  --syn-func: oklch(86% 0.135 232);
+  --syn-operator: oklch(84% 0.155 20);
+  --syn-comment: oklch(84% 0 0);
+  --shadow-card: none;
+  --shadow-elevated: none;
+  --glass-bg: var(--surface-s1);
+  --glass-border: var(--border-interactive);
+}
+
+:root[data-theme="hc-light"] {
+  color-scheme: light;
+  --vscode-titlebar: oklch(96% 0 0);
+  --vscode-activitybar: oklch(94% 0 0);
+  --vscode-sidebar: oklch(98% 0 0);
+  --vscode-tabbar: oklch(96% 0 0);
+  --vscode-statusbar: oklch(24% 0.08 258);
+  --vscode-statusbar-ink: oklch(100% 0 0);
+  --surface-canvas: oklch(100% 0 0);
+  --surface-s1: oklch(100% 0 0);
+  --surface-s2: oklch(95% 0 0);
+  --surface-s3: oklch(90% 0 0);
+  --surface-s4: oklch(85% 0 0);
+  --surface-card: var(--surface-s1);
+  --surface-well: var(--surface-s2);
+  --lab-grid-dot: transparent;
+  --lab-glow-a: transparent;
+  --lab-glow-b: transparent;
+  --ink-primary: oklch(8% 0 0);
+  --ink-secondary: oklch(18% 0 0);
+  --ink-muted: oklch(30% 0 0);
+  --ink-disabled: oklch(48% 0 0);
+  --accent-on-solid: oklch(100% 0 0);
+  --ink-on-accent: oklch(100% 0 0);
+  --ink-on-warning: oklch(8% 0 0);
+  --ink-on-danger: oklch(100% 0 0);
+  --ink-on-success: oklch(100% 0 0);
+  --color-success: oklch(34% 0.125 162);
+  --border-subtle: oklch(40% 0 0);
+  --border-interactive: oklch(20% 0 0);
+  --focus-ring: oklch(34% 0.18 258);
+  --accent-solid: oklch(38% 0.18 258);
+  --accent-hover: oklch(32% 0.17 258);
+  --accent-lip: oklch(24% 0.14 258);
+  --accent-text: oklch(32% 0.17 258);
+  --accent-tint: oklch(38% 0.18 258 / 0.12);
+  --accent-border: oklch(32% 0.17 258);
+  --color-xp: oklch(68% 0.165 76);
+  --color-danger: oklch(44% 0.195 27);
+  --color-pivot: oklch(38% 0.2 284);
+  --color-sky: oklch(40% 0.155 245);
+  --status-success-text: oklch(32% 0.125 162);
+  --status-warning-text: oklch(34% 0.125 66);
+  --status-danger-text: oklch(34% 0.19 27);
+  --status-info-text: oklch(32% 0.145 245);
+  --viz-default: oklch(46% 0 0);
+  --viz-default-ink: oklch(100% 0 0);
+  --viz-comparing: oklch(72% 0.165 78);
+  --viz-comparing-ink: oklch(8% 0 0);
+  --viz-swapping: oklch(42% 0.195 27);
+  --viz-swapping-ink: oklch(100% 0 0);
+  --viz-pivot: oklch(36% 0.195 284);
+  --viz-pivot-ink: oklch(100% 0 0);
+  --viz-sorted: oklch(34% 0.125 162);
+  --viz-sorted-ink: oklch(100% 0 0);
+  --viz-active: oklch(36% 0.145 245);
+  --viz-active-ink: oklch(100% 0 0);
+  --syn-bg: oklch(98.5% 0 0);
+  --syn-gutter-bg: oklch(94% 0 0);
+  --syn-keyword: #4E189C;
+  --syn-string: #0A5930;
+  --syn-number: #7A3D00;
+  --syn-type: #075454;
+  --syn-func: #0F428C;
+  --syn-operator: #990F1B;
+  --syn-comment: oklch(34% 0 0);
+  --shadow-card: none;
+  --shadow-elevated: none;
+  --glass-bg: var(--surface-s1);
+  --glass-border: var(--border-interactive);
+}
+
+/* ==========================================================================
+   TRACK COLOR IDENTITIES (Scoped via data-track)
+   ========================================================================== */
+[data-track="dsa"] {
+  --track-accent: var(--color-success);
+  --track-text: var(--status-success-text);
+  --track-ink: oklch(100% 0 0);
+  --track-tint: oklch(from var(--track-accent) l c h / 0.12);
+  --track-border: oklch(from var(--track-accent) l c h / 0.44);
+  --track-lip: oklch(from var(--track-accent) calc(l - 0.14) c h);
+}
+
+[data-theme="dark"] [data-track="dsa"],
+[data-theme="hc-dark"] [data-track="dsa"] {
+  --track-ink: oklch(16.0% 0.045 162);
+}
+
+[data-track="c"] {
+  --track-accent: var(--color-sky);
+  --track-text: var(--status-info-text);
+  --track-ink: oklch(100% 0 0);
+  --track-tint: oklch(from var(--track-accent) l c h / 0.13);
+  --track-border: oklch(from var(--track-accent) l c h / 0.44);
+  --track-lip: oklch(from var(--track-accent) calc(l - 0.14) c h);
+}
+
+[data-theme="dark"] [data-track="c"],
+[data-theme="hc-dark"] [data-track="c"] {
+  --track-ink: oklch(16.0% 0.042 246);
+}
+
+[data-track="csharp"] {
+  --track-accent: var(--color-pivot);
+  --track-text: oklch(46.0% 0.205 284);
+  --track-ink: oklch(99.0% 0.000 0);
+  --track-tint: oklch(from var(--track-accent) l c h / 0.13);
+  --track-border: oklch(from var(--track-accent) l c h / 0.44);
+  --track-lip: oklch(from var(--track-accent) calc(l - 0.17) c h);
+}
+
+[data-theme="dark"] [data-track="csharp"],
+[data-theme="hc-dark"] [data-track="csharp"] {
+  --track-text: oklch(81.5% 0.150 284);
+  --track-ink: oklch(18.0% 0.045 284);
+}
+
+[data-track="python"] {
+  --track-accent: var(--color-xp);
+  --track-text: var(--status-warning-text);
+  --track-ink: var(--ink-on-warning);
+  --track-tint: oklch(from var(--track-accent) l c h / 0.15);
+  --track-border: oklch(from var(--track-accent) l c h / 0.48);
+  --track-lip: oklch(from var(--track-accent) calc(l - 0.17) c h);
+}
+
+[data-theme="hc-light"] [data-track="c"],
+[data-theme="hc-light"] [data-track="dsa"] {
+  --track-ink: oklch(100% 0 0);
+}
+
+@media (forced-colors: active) {
+  * { forced-color-adjust: auto; }
+  :root {
+    --surface-texture-url: none;
+    --rpg-ground-url: none;
+    --rpg-path-url: none;
+    --rpg-dirt-url: none;
+    --rpg-interior-url: none;
+  }
+  .lab-workbench-bg,
+  .surface-textured,
+  .rpg-world-ground,
+  .rpg-world-path,
+  .rpg-world-dirt,
+  .rpg-interior-floor,
+  .rpg-floor-oak,
+  .rpg-floor-pine,
+  .rpg-floor-stone,
+  .rpg-floor-checker,
+  .hero-sunset-wash {
+    background-image: none !important;
+  }
+  .surface-flat, .surface-tactile, .surface-glass, .axiom-surface, dialog {
+    border: 2px solid CanvasText !important;
+    box-shadow: none !important;
+  }
+  .roof-swatch {
+    forced-color-adjust: none;
+  }
+  .roof-swatch[aria-pressed="true"] {
+    outline: 3px solid Highlight !important;
+    outline-offset: 2px !important;
+  }
+  [role="tab"][aria-selected="true"],
+  button[aria-pressed="true"]:not(.roof-swatch) {
+    background-color: Highlight !important;
+    color: HighlightText !important;
+    border-color: Highlight !important;
+  }
+  .rpg-lot-selected,
+  .rpg-kbd-cursor,
+  .rpg-stage-focus:focus-visible {
+    outline: 3px solid Highlight !important;
+    outline-offset: 2px !important;
+  }
+  :focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px !important;
+  }
+}
+
+/* ==========================================================================
+   BASE LAYER, CRAFT-FLOOR BROWSER SURFACES & WEB INTERFACE GUIDELINES
+   ========================================================================== */
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    scroll-padding-bottom: 120px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scrollbar-color: var(--border-interactive) transparent;
+    scrollbar-width: thin;
+  }
+
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    font-size: var(--text-base);
+    line-height: 1.64;
+    letter-spacing: -0.005em;
+    font-variant-ligatures: contextual;
+    overflow-x: clip;
+    caret-color: var(--accent-solid);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background-color: oklch(from var(--accent-solid) l c h / 0.28);
+    color: var(--ink-primary);
+  }
+
+  h1, h2, h3, h4 {
+    scroll-margin-top: 84px;
+  }
+
+  code, pre, kbd, samp, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-ligatures: none;
+  }
+
+  .font-mono-ligatures {
+    font-family: var(--font-mono);
+    font-variant-ligatures: contextual;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  button, a, select, input, summary, [role="tab"], [role="button"] {
+    touch-action: manipulation;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"],
+  a[href],
+  select,
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.52;
+  }
+
+  /* Craft-floor custom themed scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-subtle);
+    border-radius: var(--radius-pill);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--border-interactive);
+  }
+}
+
+/* ==========================================================================
+   "CODE COMES TO LIFE" HALFTONE COMIC-RPG + STARDEW TOWN TEXTURE SYSTEM
+   (RGBA Transparent Halftone Preserves Card Elevation + Dual-Polarity RPG Tiles)
+   ========================================================================== */
+:root,
+:root[data-theme="light"] {
+  --surface-texture-url: url('/textures/comic_halftone_light.png');
+  --surface-texture-size: 64px 64px;
+  --rpg-ground-url: url('/textures/town_meadow_light.png');
+  --rpg-path-url: url('/textures/town_cobble_light.png');
+  --rpg-dirt-url: url('/textures/town_dirt_light.png');
+  --rpg-interior-url: url('/textures/interior_wood_light.png');
+}
+
+:root[data-theme="dark"] {
+  --surface-texture-url: url('/textures/comic_halftone_dark.png');
+  --surface-texture-size: 64px 64px;
+  --rpg-ground-url: url('/textures/town_meadow_dark.png');
+  --rpg-path-url: url('/textures/town_cobble_dark.png');
+  --rpg-dirt-url: url('/textures/town_dirt_dark.png');
+  --rpg-interior-url: url('/textures/interior_wood_dark.png');
+}
+
+:root[data-theme="hc-dark"],
+:root[data-theme="hc-light"] {
+  --comic-ink: var(--border-interactive);
+  --surface-texture-url: none;
+  --rpg-ground-url: none;
+  --rpg-path-url: none;
+  --rpg-dirt-url: none;
+  --rpg-interior-url: none;
+}
+
+.lab-workbench-bg {
+  background-color: var(--surface-canvas);
+  background-image: var(--surface-texture-url);
+  background-size: var(--surface-texture-size);
+  background-repeat: repeat;
+}
+
+.surface-textured {
+  background-image: var(--surface-texture-url);
+  background-size: var(--surface-texture-size);
+  background-repeat: repeat;
+}
+
+.rpg-world-ground {
+  background-color: var(--surface-well);
+  background-image: var(--rpg-ground-url);
+  background-size: 256px 256px;
+  background-repeat: repeat;
+}
+
+.rpg-world-path {
+  background-color: var(--surface-s3);
+  background-image: var(--rpg-path-url);
+  background-size: 128px 128px;
+  background-repeat: repeat;
+}
+
+.rpg-world-dirt {
+  background-color: var(--surface-s2);
+  background-image: var(--rpg-dirt-url);
+  background-size: 128px 128px;
+  background-repeat: repeat;
+}
+
+.rpg-interior-floor,
+.rpg-floor-oak {
+  background-color: var(--surface-well);
+  background-image: var(--rpg-interior-url);
+  background-size: 128px 128px;
+  background-repeat: repeat;
+}
+
+.rpg-floor-pine {
+  background-color: #E7C284;
+  background-image:
+    linear-gradient(to bottom, oklch(40% 0.08 65 / 0.16) 1px, transparent 1px),
+    var(--rpg-interior-url);
+  background-size: 100% 16px, 128px 128px;
+  background-blend-mode: soft-light, normal;
+}
+:root[data-theme="dark"] .rpg-floor-pine {
+  background-color: #6B4B3A;
+  background-blend-mode: overlay, normal;
+}
+
+.rpg-floor-stone {
+  background-color: var(--surface-s3);
+  background-image: var(--rpg-path-url);
+  background-size: 112px 112px;
+  background-repeat: repeat;
+}
+
+.rpg-floor-checker {
+  background-color: #EFE1C6;
+  background-image:
+    repeating-conic-gradient(from 0deg, #DCC7A2 0% 25%, #EFE1C6 0% 50%);
+  background-size: 48px 48px;
+}
+:root[data-theme="dark"] .rpg-floor-checker {
+  background-color: #2A2242;
+  background-image:
+    repeating-conic-gradient(from 0deg, #392E59 0% 25%, #2A2242 0% 50%);
+  background-size: 48px 48px;
+}
+
+/* Architectural Interior Walls (Wood Paneling + Wainscot, Cut Stone Masonry, Royal Plum Damask) */
+.rpg-wall-timber {
+  background-color: #E8CDA4;
+  background-image:
+    linear-gradient(to bottom, transparent 0%, transparent 62%, #B58152 62%, #9A683F 100%),
+    repeating-linear-gradient(90deg, transparent 0px, transparent 34px, oklch(30% 0.06 50 / 0.16) 34px, oklch(30% 0.06 50 / 0.16) 36px);
+}
+.rpg-wall-stone {
+  background-color: #CFC7DC;
+  background-image:
+    linear-gradient(to bottom, transparent 0%, transparent 64%, #9E94B2 64%, #877D9C 100%),
+    repeating-linear-gradient(0deg, transparent 0px, transparent 17px, oklch(26% 0.05 290 / 0.18) 17px, oklch(26% 0.05 290 / 0.18) 19px),
+    repeating-linear-gradient(90deg, transparent 0px, transparent 38px, oklch(26% 0.05 290 / 0.14) 38px, oklch(26% 0.05 290 / 0.14) 40px);
+}
+.rpg-wall-twilight {
+  background-color: #D7C4EA;
+  background-image:
+    linear-gradient(to bottom, transparent 0%, transparent 64%, #8E6CB5 64%, #73529A 100%),
+    repeating-linear-gradient(90deg, oklch(40% 0.09 295 / 0.10) 0px, oklch(40% 0.09 295 / 0.10) 14px, transparent 14px, transparent 28px);
+}
+
+:root[data-theme="dark"] .rpg-wall-timber {
+  background-color: #543943;
+  background-image:
+    linear-gradient(to bottom, transparent 0%, transparent 62%, #3D2732 62%, #2F1D29 100%),
+    repeating-linear-gradient(90deg, transparent 0px, transparent 34px, oklch(10% 0.03 340 / 0.35) 34px, oklch(10% 0.03 340 / 0.35) 36px);
+}
+:root[data-theme="dark"] .rpg-wall-stone {
+  background-color: #3D3558;
+  background-image:
+    linear-gradient(to bottom, transparent 0%, transparent 64%, #2B2442 64%, #201A34 100%),
+    repeating-linear-gradient(0deg, transparent 0px, transparent 17px, oklch(10% 0.03 290 / 0.36) 17px, oklch(10% 0.03 290 / 0.36) 19px),
+    repeating-linear-gradient(90deg, transparent 0px, transparent 38px, oklch(10% 0.03 290 / 0.28) 38px, oklch(10% 0.03 290 / 0.28) 40px);
+}
+:root[data-theme="dark"] .rpg-wall-twilight {
+  background-color: #352754;
+  background-image:
+    linear-gradient(to bottom, transparent 0%, transparent 64%, #241A3D 64%, #1A122E 100%),
+    repeating-linear-gradient(90deg, oklch(75% 0.12 295 / 0.08) 0px, oklch(75% 0.12 295 / 0.08) 14px, transparent 14px, transparent 28px);
+}
+
+:root[data-theme="hc-dark"] .rpg-wall-timber,
+:root[data-theme="hc-dark"] .rpg-wall-stone,
+:root[data-theme="hc-dark"] .rpg-wall-twilight,
+:root[data-theme="hc-light"] .rpg-wall-timber,
+:root[data-theme="hc-light"] .rpg-wall-stone,
+:root[data-theme="hc-light"] .rpg-wall-twilight,
+:root[data-theme="hc-dark"] .rpg-floor-pine,
+:root[data-theme="hc-dark"] .rpg-floor-stone,
+:root[data-theme="hc-dark"] .rpg-floor-checker,
+:root[data-theme="hc-light"] .rpg-floor-pine,
+:root[data-theme="hc-light"] .rpg-floor-stone,
+:root[data-theme="hc-light"] .rpg-floor-checker {
+  background-color: var(--surface-s2);
+  background-image: none;
+}
+
+/* Warm Reference Image 1 Sunset Sky Wash for Hero Stage */
+.hero-sunset-wash {
+  background-image:
+    radial-gradient(ellipse 75% 58% at 22% 10%, var(--lab-glow-a), transparent 72%),
+    radial-gradient(ellipse 65% 52% at 84% 16%, var(--lab-glow-b), transparent 70%),
+    var(--surface-texture-url);
+  background-size: 100% 100%, 100% 100%, var(--surface-texture-size);
+  background-repeat: no-repeat, no-repeat, repeat;
+}
+
+.storybook-horizon-backdrop {
+  opacity: 0.36;
+}
+:root[data-theme="dark"] .storybook-horizon-backdrop {
+  opacity: 0.38;
+}
+:root[data-theme="hc-dark"] .storybook-horizon-backdrop,
+:root[data-theme="hc-light"] .storybook-horizon-backdrop {
+  opacity: 0;
+}
+
+/* High-Contrast Dual-Stroke Selection, Keyboard Cursor & Stage Focus (WCAG 1.4.11 >= 7:1 on any terrain) */
+.rpg-lot-selected {
+  outline: 3px solid var(--comic-ink);
+  box-shadow: 0 0 0 5px var(--color-xp), 0 0 0 7px var(--comic-ink);
+}
+
+.rpg-kbd-cursor {
+  outline: 3px solid var(--comic-ink);
+  box-shadow: inset 0 0 0 2px var(--color-xp), 0 0 0 3px var(--color-xp);
+}
+
+.rpg-stage-focus:focus-visible {
+  outline: 3px solid var(--comic-ink);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 6px var(--color-xp), inset 0 0 0 9px var(--comic-ink);
+}
+
+.lab-stage-grid {
+  background-color: var(--surface-well);
+  background-image:
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px),
+    radial-gradient(circle, var(--lab-grid-dot) 1px, transparent 1px);
+  background-size: 100% 25%, 18px 18px;
+}
+
+/* ==========================================================================
+   SYNTAX-COLORED CODING TEXT UTILITIES (Multi-Color VS Code Text Tokens)
+   ========================================================================== */
+.syn-kw { color: var(--syn-keyword); font-weight: 600; }
+.syn-fn { color: var(--syn-func); font-weight: 600; }
+.syn-str { color: var(--syn-string); font-weight: 600; }
+.syn-num { color: var(--syn-number); font-weight: 600; }
+.syn-type { color: var(--syn-type); font-weight: 600; }
+.syn-op { color: var(--syn-operator); font-weight: 600; }
+.syn-cmt { color: var(--syn-comment); font-style: italic; }
+
+h1 .syn-kw, h1 .syn-fn, h1 .syn-str, h1 .syn-num, h1 .syn-type, h1 .syn-op,
+h2 .syn-kw, h2 .syn-fn, h2 .syn-str, h2 .syn-num, h2 .syn-type, h2 .syn-op {
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   TYPOGRAPHY SYSTEM (Unified JetBrains Mono Coding Typography)
+   ========================================================================== */
+.type-display {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  text-wrap: balance;
+}
+.type-h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+  text-wrap: balance;
+}
+.type-h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  line-height: 1.22;
+  letter-spacing: -0.022em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.type-h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  line-height: 1.26;
+  letter-spacing: -0.018em;
+  font-weight: 700;
+}
+.type-h4 {
+  font-family: var(--font-display);
+  font-size: var(--text-h4);
+  line-height: 1.32;
+  letter-spacing: -0.014em;
+  font-weight: 600;
+}
+
+.kpi-number {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.028em;
+  font-weight: 800;
+}
+
+.prose-measure {
+  max-width: 68ch;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+/* ==========================================================================
+   SKIP LINK (WCAG 2.4.1)
+   ========================================================================== */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: var(--space-4);
+  z-index: 120;
+  padding: 10px 16px;
+  border-radius: var(--radius-control);
+  background: var(--accent-solid);
+  color: var(--accent-on-solid);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow-popover);
+  transition: top var(--dur-micro) var(--ease-snappy);
+}
+.skip-link:focus {
+  top: 14px;
+}
+
+/* ==========================================================================
+   THREE-MATERIAL COMIC-RPG × IDE SYSTEM (Bold Plum-Ink Outlines + Cel Depth)
+   ========================================================================== */
+.surface-flat,
+.axiom-surface {
+  background-color: var(--surface-card);
+  border: 2px solid var(--comic-ink);
+  box-shadow: var(--shadow-card);
+}
+
+.surface-elevated {
+  background-color: var(--surface-card);
+  border: 2px solid var(--comic-ink);
+  box-shadow: var(--shadow-elevated);
+}
+
+.axiom-surface-recessed {
+  background-color: var(--surface-well);
+  border: 1.5px solid var(--border-subtle);
+}
+
+.axiom-surface-raised {
+  background-color: var(--surface-s3);
+  border: 1.5px solid var(--border-interactive);
+}
+
+/* Material 2: Chunky Comic-RPG Tactile Control (Hard Cel Lip Compresses on Press) */
+.surface-tactile {
+  position: relative;
+  border-width: 2px;
+  border-style: solid;
+  border-color: var(--comic-ink);
+  box-shadow:
+    inset 0 2px 0 var(--border-specular),
+    0 3px 0 0 var(--comic-ink);
+  transition:
+    transform var(--dur-press) var(--ease-snappy),
+    background-color var(--dur-micro) var(--ease-snappy),
+    border-color var(--dur-micro) var(--ease-snappy),
+    box-shadow var(--dur-micro) var(--ease-snappy);
+}
+
+.surface-tactile:hover:not(:disabled):not([aria-disabled="true"]) {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 2px 0 var(--border-specular),
+    0 4px 0 0 var(--comic-ink);
+}
+
+.surface-tactile:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 var(--border-specular),
+    0 1px 0 0 var(--comic-ink);
+}
+
+/* Material 3: Storybook Popover Panel (Crisp Ink Frame + Cel Drop Shadow) */
+.surface-glass {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 2px solid var(--glass-border);
+  box-shadow: var(--shadow-popover);
+  contain: paint;
+  overscroll-behavior: contain;
+}
+
+:root[data-theme="hc-dark"] .surface-glass,
+:root[data-theme="hc-light"] .surface-glass {
+  background-color: var(--surface-s1);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-color: var(--border-interactive);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .surface-glass {
+    background-color: var(--surface-card);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* ==========================================================================
+   BUTTON PRIMITIVES
+   ========================================================================== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.55rem 1.2rem;
+  border-radius: var(--radius-control);
+  background-color: var(--track-accent, var(--accent-solid));
+  color: var(--track-ink, var(--accent-on-solid));
+  font-size: var(--text-sm);
+  font-weight: 800;
+  border: 2px solid var(--comic-ink);
+  box-shadow:
+    inset 0 2px 0 oklch(100% 0 0 / 0.28),
+    0 3px 0 0 var(--comic-ink);
+  transition:
+    transform var(--dur-press) var(--ease-snappy),
+    filter var(--dur-micro) var(--ease-snappy),
+    box-shadow var(--dur-micro) var(--ease-snappy);
+}
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 2px 0 oklch(100% 0 0 / 0.34),
+    0 4px 0 0 var(--comic-ink);
+}
+.btn-primary:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 0 oklch(100% 0 0 / 0.22),
+    0 1px 0 0 var(--comic-ink);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  min-width: 40px;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-control);
+  background-color: var(--surface-card);
+  color: var(--ink-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  border: 2px solid var(--comic-ink);
+  box-shadow: 0 2px 0 0 var(--comic-ink);
+  transition:
+    background-color var(--dur-micro) var(--ease-snappy),
+    border-color var(--dur-micro) var(--ease-snappy),
+    transform var(--dur-press) var(--ease-snappy),
+    box-shadow var(--dur-press) var(--ease-snappy);
+}
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--surface-s3);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 0 var(--comic-ink);
+}
+.btn-secondary:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 0 var(--comic-ink);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 36px;
+  min-width: 36px;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-control);
+  background-color: transparent;
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  border: 1px solid transparent;
+  transition:
+    background-color var(--dur-micro) var(--ease-snappy),
+    color var(--dur-micro) var(--ease-snappy);
+}
+.btn-ghost:hover:not(:disabled) {
+  background-color: var(--surface-s3);
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   MICRO-INTERACTION KEYFRAMES & 3D PHYSICALITY
+   ========================================================================== */
+@keyframes axiom-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.035); }
+  100% { transform: scale(1); }
+}
+
+@keyframes axiom-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  45% { transform: translateX(6px); }
+  70% { transform: translateX(-4px); }
+  88% { transform: translateX(3px); }
+}
+
+@keyframes axiom-check-draw {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes axiom-mascot-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes axiom-mascot-hop {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  35% { transform: translateY(-8px) rotate(-6deg); }
+  70% { transform: translateY(-2px) rotate(3deg); }
+}
+
+@keyframes axiom-mascot-cheer {
+  0%, 100% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-10px) scale(1.09); }
+  55% { transform: translateY(-3px) scale(0.97); }
+  80% { transform: translateY(-6px) scale(1.04); }
+}
+
+@keyframes axiom-zzz {
+  0% { opacity: 0; transform: translate(0, 2px) scale(0.8); }
+  45% { opacity: 0.9; transform: translate(4px, -5px) scale(1); }
+  100% { opacity: 0; transform: translate(8px, -11px) scale(1.1); }
+}
+
+@keyframes axiom-verdict-sweep {
+  0% { transform: translateX(-100%); opacity: 0.7; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+
+@keyframes axiom-amber-flash {
+  0% { background-color: oklch(from var(--color-xp) l c h / 0.42); }
+  100% { background-color: transparent; }
+}
+
+@keyframes axiom-badge-flip {
+  0% { opacity: 0; transform: perspective(700px) rotateY(-70deg) scale(0.9); }
+  65% { opacity: 1; transform: perspective(700px) rotateY(8deg) scale(1.02); }
+  100% { opacity: 1; transform: perspective(700px) rotateY(0deg) scale(1); }
+}
+
+@keyframes axiom-sheen {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  100% { transform: translateX(240%) skewX(-20deg); }
+}
+
+@keyframes axiom-card-deal {
+  0% { opacity: 0; transform: translateY(14px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes axiom-note-ping {
+  0% { transform: scale(0.88); opacity: 0.5; }
+  50% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.anim-pop { animation: axiom-pop 240ms var(--ease-spring); }
+.anim-shake { animation: axiom-shake 260ms var(--ease-snappy); }
+.anim-check-draw {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+  animation: axiom-check-draw 220ms var(--ease-snappy) forwards;
+}
+.anim-mascot-bob { animation: axiom-mascot-bob 3s ease-in-out infinite; }
+.anim-mascot-hop { animation: axiom-mascot-hop 360ms var(--ease-spring); }
+.anim-mascot-cheer { animation: axiom-mascot-cheer 560ms var(--ease-spring); }
+.anim-zzz { animation: axiom-zzz 2.4s ease-in-out infinite; }
+.anim-amber-flash { animation: axiom-amber-flash 450ms ease-out; }
+.anim-badge-flip { animation: axiom-badge-flip 520ms var(--ease-spring) forwards; }
+.anim-card-deal { animation: axiom-card-deal 280ms var(--ease-spring) forwards; }
+.anim-note-ping { animation: axiom-note-ping 200ms var(--ease-spring); }
+
+/* ==========================================================================
+   VIEW TRANSITIONS & TRACK ARTWORK DARK-MODE INTEGRATION (Zero Ghosting)
+   ========================================================================== */
+::view-transition-old(root) {
+  animation: none;
+  opacity: 0;
+}
+::view-transition-new(root) {
+  animation-duration: 140ms;
+  animation-timing-function: var(--ease-snappy);
+  mix-blend-mode: normal;
+}
+
+.track-art-img {
+  filter: saturate(1.12) contrast(1.04);
+}
+
+.track-art-light {
+  display: block;
+}
+.track-art-dark {
+  display: none;
+}
+
+:root[data-theme="dark"] .track-art-light,
+:root[data-theme="hc-dark"] .track-art-light {
+  display: none;
+}
+:root[data-theme="dark"] .track-art-dark,
+:root[data-theme="hc-dark"] .track-art-dark {
+  display: block;
+}
+
+.kbd-on-primary {
+  background-color: oklch(100% 0 0 / 0.22);
+  color: var(--accent-on-solid);
+  border: 1.5px solid var(--comic-ink);
+}
+
+:root[data-theme="dark"] .kbd-on-primary,
+:root[data-theme="hc-dark"] .kbd-on-primary {
+  background-color: oklch(10% 0.03 290 / 0.22);
+  color: var(--accent-on-solid);
+  border: 1.5px solid var(--comic-ink);
+}
+
+.track-art-vignette {
+  background: linear-gradient(
+    to top,
+    oklch(from var(--surface-card) l c h / 0.88) 0%,
+    oklch(from var(--surface-card) l c h / 0.14) 40%,
+    transparent 70%
+  );
+}
+
+:root[data-theme="dark"] .track-art-vignette,
+:root[data-theme="hc-dark"] .track-art-vignette {
+  background:
+    radial-gradient(ellipse at 50% 44%, oklch(from var(--track-accent) l c h / 0.08) 0%, oklch(from var(--surface-card) l c h / 0.78) 92%),
+    linear-gradient(
+      to top,
+      var(--surface-card) 0%,
+      oklch(from var(--surface-card) l c h / 0.58) 34%,
+      oklch(from var(--surface-card) l c h / 0.28) 100%
+    );
+}
+
+/* ==========================================================================
+   TRUE 3D CARD FLIP SYSTEM (Zero-Overshoot Razor-Straight Landing)
+   ========================================================================== */
+.flip-stage {
+  perspective: 1400px;
+}
+
+.flip-card {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 320ms cubic-bezier(0.2, 0.85, 0.25, 1);
+}
+
+.flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+/* ==========================================================================
+   SPOTLIGHT SURFACE (Hover/Fine-Pointer Gated)
+   ========================================================================== */
+.spotlight-surface {
+  position: relative;
+  overflow: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-surface::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0;
+    background: radial-gradient(
+      360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      var(--spotlight-tint),
+      transparent 70%
+    );
+    transition: opacity 220ms ease;
+    z-index: 0;
+  }
+  .spotlight-surface:hover::before {
+    opacity: 1;
+  }
+}
+
+.spotlight-surface > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   CROSS-BROWSER ACCESSIBLE RANGE SLIDER (WCAG 2.5.8 44px Hit Area)
+   ========================================================================== */
+.axiom-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+}
+
+.axiom-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-s4);
+  border: 1px solid var(--border-subtle);
+}
+
+.axiom-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -10px;
+  border-radius: var(--radius-pill);
+  background: var(--track-accent, var(--accent-solid));
+  border: 2px solid var(--comic-ink);
+  box-shadow: 0 2px 0 0 var(--comic-ink);
+  transition: transform var(--dur-micro) var(--ease-snappy);
+}
+
+.axiom-range::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+.axiom-range::-moz-range-track {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-s4);
+  border: 1px solid var(--border-subtle);
+}
+
+.axiom-range::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  background: var(--track-accent, var(--accent-solid));
+  border: 2px solid var(--comic-ink);
+  box-shadow: 0 2px 0 0 var(--comic-ink);
+  transition: transform var(--dur-micro) var(--ease-snappy);
+}
+
+/* ==========================================================================
+   NATIVE <DIALOG> COMMAND PALETTE & MODALS
+   ========================================================================== */
+dialog.axiom-dialog {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink-primary);
+  max-width: min(640px, calc(100vw - 24px));
+  width: 100%;
+  margin: min(10vh, 84px) auto auto;
+  overflow: visible;
+  overscroll-behavior: contain;
+}
+
+dialog.axiom-dialog::backdrop {
+  background: var(--backdrop-scrim);
+  backdrop-filter: blur(8px);
+}
+
+/* ==========================================================================
+   READING PROGRESS HAIRLINE
+   ========================================================================== */
+.reading-progress-bar {
+  position: sticky;
+  top: 52px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--border-subtle);
+  z-index: 20;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+}
+
+@media (min-width: 1024px) {
+  .reading-progress-bar {
+    top: 74px;
+  }
+}
+
+.reading-progress-fill {
+  height: 100%;
+  background: var(--track-accent, var(--accent-solid));
+  transform-origin: left center;
+  transition: transform 120ms linear;
+}
+
+/* ==========================================================================
+   CODEMIRROR 6 THEME INTEGRATION
+   ========================================================================== */
+.axiom-cm-wrapper .cm-editor {
+  background-color: var(--syn-bg);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-code);
+  line-height: 1.6;
+  height: 100%;
+}
+
+.axiom-cm-wrapper.cm-ligatures .cm-content {
+  font-variant-ligatures: contextual;
+}
+
+.axiom-cm-wrapper:not(.cm-ligatures) .cm-content {
+  font-variant-ligatures: none;
+}
+
+.axiom-cm-wrapper .cm-scroller {
+  font-family: var(--font-mono);
+  overflow: auto;
+}
+
+.axiom-cm-wrapper .cm-gutters {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background-color: var(--syn-gutter-bg);
+  color: var(--ink-muted);
+  border-right: 1px solid var(--border-subtle);
+  user-select: none;
+}
+
+.axiom-cm-wrapper .cm-activeLine {
+  background-color: var(--syn-active-line);
+}
+
+.axiom-cm-wrapper .cm-activeLineGutter {
+  background-color: var(--syn-active-line);
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.axiom-cm-wrapper .cm-error-line {
+  background-color: var(--status-danger-tint);
+}
+
+.axiom-cm-wrapper .cm-error-gutter-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-danger);
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+.axiom-cm-wrapper .cm-cursor,
+.axiom-cm-wrapper .cm-dropCursor {
+  border-left: 2px solid var(--focus-ring);
+}
+
+.axiom-cm-wrapper .cm-selectionBackground,
+.axiom-cm-wrapper .cm-editor.cm-focused .cm-selectionBackground,
+.axiom-cm-wrapper ::selection {
+  background-color: var(--syn-selection) !important;
+}
+
+.axiom-cm-wrapper .cm-editor.cm-focused {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+/* ==========================================================================
+   INTERACTIVE UI & RPG COMPANION MOTION SYSTEM (GPU-Composited, WCAG Safe)
+   ========================================================================== */
+@keyframes axiom-enter-lift {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes axiom-rpg-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes axiom-rpg-hop {
+  0%, 100% {
+    transform: translateY(0px) scaleY(1);
+  }
+  35% {
+    transform: translateY(-10px) scaleY(1.06);
+  }
+  70% {
+    transform: translateY(0px) scaleY(0.95);
+  }
+}
+
+@keyframes axiom-rpg-cast {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  35% {
+    transform: scale(1.12) rotate(-6deg);
+  }
+  70% {
+    transform: scale(1.06) rotate(6deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes axiom-orb-float {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.08);
+  }
+}
+
+@keyframes axiom-spell-ring {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.anim-enter-lift {
+  animation: axiom-enter-lift 260ms var(--ease-snappy) both;
+}
+
+.anim-rpg-bob {
+  animation: axiom-rpg-bob 2.6s ease-in-out infinite;
+}
+
+.anim-rpg-hop {
+  animation: axiom-rpg-hop 420ms var(--ease-spring) both;
+}
+
+.anim-rpg-cast {
+  animation: axiom-rpg-cast 480ms var(--ease-spring) both;
+}
+
+.anim-orb-float {
+  animation: axiom-orb-float 2.2s ease-in-out infinite;
+}
+
+.anim-spell-ring {
+  animation: axiom-spell-ring 520ms var(--ease-snappy) forwards;
+}
+
+.rpg-interactive-card {
+  transition:
+    transform 180ms var(--ease-snappy),
+    border-color 180ms var(--ease-snappy),
+    box-shadow 180ms var(--ease-snappy);
+}
+
+.rpg-interactive-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-elevated);
+}
+
+:root[data-theme="hc-dark"] .btn-primary,
+:root[data-theme="hc-dark"] .btn-secondary,
+:root[data-theme="hc-dark"] .surface-tactile,
+:root[data-theme="hc-light"] .btn-primary,
+:root[data-theme="hc-light"] .btn-secondary,
+:root[data-theme="hc-light"] .surface-tactile {
+  box-shadow: none;
+}
+
+.comic-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-chip);
+  background-color: var(--color-xp);
+  color: var(--ink-on-warning);
+  border: 2px solid var(--comic-ink);
+  box-shadow: 0 2px 0 0 var(--comic-ink);
+  font-weight: 800;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+@keyframes axiom-prop-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.75);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.anim-prop-pop {
+  animation: axiom-prop-pop 260ms var(--ease-spring) both;
+}
+
+@keyframes axiom-rpg-walk {
+  0%, 100% {
+    transform: translateY(0px) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(3deg);
+  }
+}
+
+@keyframes axiom-rpg-oof {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-5px) rotate(-6deg); }
+  50% { transform: translateX(5px) rotate(6deg); }
+  75% { transform: translateX(-3px) rotate(-3deg); }
+}
+
+@keyframes axiom-loot-float {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -70%) scale(0.85);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -105%) scale(1.04);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(-50%, -132%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -160%) scale(0.96);
+  }
+}
+
+.anim-rpg-walk {
+  animation: axiom-rpg-walk 320ms ease-in-out infinite;
+}
+
+.anim-rpg-oof {
+  animation: axiom-rpg-oof 360ms var(--ease-snappy) both;
+}
+
+.anim-loot-float {
+  animation: axiom-loot-float 1200ms var(--ease-snappy) forwards;
+}
+
+/* ==========================================================================
+   REDUCED MOTION GUARD (WCAG 2.3.3)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .flip-card {
+    transition: none !important;
+  }
+}

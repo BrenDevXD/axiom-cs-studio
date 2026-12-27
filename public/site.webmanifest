@@ -1,0 +1,28 @@
+{
+  "name": "Axiom CS Studio",
+  "short_name": "Axiom",
+  "description": "Interactive computer science studio with live algorithm visualizers, guided PRIMM lessons, and multi-language online judge.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#11141F",
+  "theme_color": "#225FD9",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

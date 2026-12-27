@@ -1,0 +1,167 @@
+{
+  "entities": {
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "Private learner profile, mastery progress, FSRS-6 recall schedules, and solved-language ledger owned strictly by the authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Learner display name."
+        },
+        "xp": {
+          "type": "number",
+          "description": "Cumulative mastery XP earned across lessons, recall reviews, and judge submissions."
+        },
+        "currentStreak": {
+          "type": "number",
+          "description": "Current consecutive active days."
+        },
+        "longestStreak": {
+          "type": "number",
+          "description": "Longest historical active day streak."
+        },
+        "lastActiveDate": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$",
+          "description": "Most recent active ISO calendar date (YYYY-MM-DD) or empty string."
+        },
+        "activeDates": {
+          "type": "array",
+          "description": "Bounded list (max 30) of recent active YYYY-MM-DD calendar dates."
+        },
+        "completedLessonIds": {
+          "type": "array",
+          "description": "Bounded list (max 100) of completed lesson IDs."
+        },
+        "solvedProblemIds": {
+          "type": "array",
+          "description": "Bounded list (max 100) of solved Online Judge problem IDs."
+        },
+        "solvedLanguagesByProblem": {
+          "type": "object",
+          "description": "Bounded map (max 100 entries) mapping problem IDs to arrays of accepted language IDs."
+        },
+        "exploredVisualizers": {
+          "type": "array",
+          "description": "Bounded list (max 20) of explored visualizer IDs."
+        },
+        "earnedBadgeIds": {
+          "type": "array",
+          "description": "Bounded list (max 30) of earned mastery badge IDs."
+        },
+        "reviewSchedules": {
+          "type": "object",
+          "description": "Bounded map (max 100 entries) storing FSRS-6 stability, difficulty, and next review dates per card ID."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when learner profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last progress update."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "xp",
+        "currentStreak",
+        "longestStreak",
+        "lastActiveDate",
+        "activeDates",
+        "completedLessonIds",
+        "solvedProblemIds",
+        "exploredVisualizers",
+        "earnedBadgeIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "Immutable Online Judge submission record belonging to a learner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "problemId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "problemTitle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "topicId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "language": {
+          "type": "string",
+          "enum": ["python", "c", "csharp"]
+        },
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "Accepted",
+            "Wrong Answer",
+            "Compilation Error",
+            "Runtime Error",
+            "Time Limit Exceeded"
+          ]
+        },
+        "passedCount": {
+          "type": "number"
+        },
+        "totalCount": {
+          "type": "number"
+        },
+        "runtimeMs": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "problemId",
+        "problemTitle",
+        "topicId",
+        "language",
+        "verdict",
+        "passedCount",
+        "totalCount",
+        "runtimeMs",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProgress" },
+      "description": "Private learner mastery profile, streaks, FSRS-6 recall schedules, solved languages, completed lessons, solved problems, and earned badges."
+    },
+    "/users/{userId}/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/Submission" },
+      "description": "Append-only Online Judge submission history scoped to the owning user (owner may erase on account deletion)."
+    }
+  }
+}

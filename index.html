@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Axiom CS Studio: Interactive Algorithm Visualizer, PRIMM Curriculum &amp; Online Judge</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta
+      name="description"
+      content="Master data structures, algorithms, C17, C#/.NET, and Python through active prediction visualizers, a real multi-language online judge, and spaced-repetition memory review."
+    />
+    <meta
+      property="og:title"
+      content="Axiom CS Studio: Interactive Algorithm Visualizer, PRIMM Curriculum & Online Judge"
+    />
+    <meta
+      property="og:description"
+      content="Visual algorithm execution, real C/C#/Python online judge, interactive lessons, and spaced-repetition mastery."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://axiom-studio-4510.ai.studio/" />
+    <meta property="og:image" content="https://axiom-studio-4510.ai.studio/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Axiom CS Studio: Algorithm Visualizer & Online Judge"
+    />
+    <meta
+      name="twitter:description"
+      content="Master algorithms, C17, C#, and Python with interactive trace visualizers, live compiler grading, and active recall."
+    />
+    <meta name="twitter:image" content="https://axiom-studio-4510.ai.studio/og-cover.png" />
+    <meta name="theme-color" content="#F9FBFD" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#11141F" media="(prefers-color-scheme: dark)" />
+    <script>
+      !(function () {
+        try {
+          var s = localStorage.getItem('axiom.theme');
+          var d = matchMedia('(prefers-color-scheme:dark)').matches;
+          var h = matchMedia('(prefers-contrast:more)').matches;
+          var t =
+            s === 'dark' || s === 'light' || s === 'hc-dark' || s === 'hc-light'
+              ? s
+              : h
+                ? d
+                  ? 'hc-dark'
+                  : 'hc-light'
+                : d
+                  ? 'dark'
+                  : 'light';
+          document.documentElement.dataset.theme = t;
+          document.documentElement.style.colorScheme = t.indexOf('light') >= 0 ? 'light' : 'dark';
+        } catch (e) {}
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "Axiom CS Studio",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web",
+            "description": "Interactive computer science learning platform combining an algorithm visualizer, multi-language online judge for Python, C17, and C#, interactive curriculum studio, and spaced repetition."
+          },
+          {
+            "@type": "Course",
+            "name": "Axiom CS Studio Mastery Curriculum",
+            "description": "Structured interactive mastery tracks covering Data Structures & Algorithms, ISO C17 Systems Programming, C# & .NET Engineering, and Python Mastery.",
+            "provider": {
+              "@type": "Organization",
+              "name": "Axiom CS Studio"
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"><!--SSR_OUTLET--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
